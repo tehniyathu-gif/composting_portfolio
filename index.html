@@ -128,9 +128,9 @@
           <a href="#anatomy" class="hover:text-[#221411] transition">Anatomy</a>
           <a href="#sequences" class="hover:text-[#221411] transition">Projects</a>
           <a href="#profile" class="hover:text-[#221411] transition">Profile</a>
-          <a href="mailto:${D.artist.email}" class="px-5 py-2.5 rounded-xl bg-[#59231a] text-[#f8f4ec] font-semibold text-[11px] tracking-widest hover:bg-[#a84a28] transition shadow-sm">
+          <button type="button" onclick="openInquireModal()" class="px-5 py-2.5 rounded-xl bg-[#59231a] text-[#f8f4ec] font-semibold text-[11px] tracking-widest hover:bg-[#a84a28] transition shadow-sm cursor-pointer">
             Inquire
-          </a>
+          </button>
         </nav>
       </header>
 
@@ -192,12 +192,84 @@
           </div>
           <div class="flex flex-wrap items-center gap-6 uppercase tracking-widest text-[11px] font-medium text-[#a84a28]">
             ${socialsHTML}
-            <a href="mailto:${D.artist.email}" class="hover:text-[#59231a] transition">${D.artist.email}</a>
-            <a href="tel:${D.artist.phone.replace(/[^+\d]/g, '')}" class="hover:text-[#59231a] transition">${D.artist.phone}</a>
+            <button type="button" onclick="openInquireModal()" class="hover:text-[#59231a] transition uppercase tracking-widest cursor-pointer">${D.artist.email}</button>
+            <button type="button" onclick="openInquireModal()" class="hover:text-[#59231a] transition uppercase tracking-widest cursor-pointer">${D.artist.phone}</button>
           </div>
         </footer>
       </main>
+
+      <!-- Inquiry Modal -->
+      <div id="inquire-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#221411]/70 backdrop-blur-sm p-4" onclick="if(event.target===this) closeInquireModal()">
+        <div class="w-full max-w-md rounded-2xl bg-[#ede2d2] text-[#221411] border border-[#221411]/20 shadow-2xl p-7 space-y-6 relative">
+          <button type="button" onclick="closeInquireModal()" aria-label="Close" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-[#e3d3be] text-[#221411] hover:bg-[#59231a] hover:text-[#f8f4ec] transition flex items-center justify-center text-lg leading-none cursor-pointer">&times;</button>
+          
+          <div class="space-y-1 pr-8">
+            <span class="text-[10px] uppercase tracking-[0.35em] text-[#59231a] font-semibold block">Direct Inquiry</span>
+            <h3 class="text-3xl font-semibold f-cormorant italic text-[#221411]">${D.artist.name}</h3>
+            <p class="text-xs text-[#5e5045]">${D.artist.location} &middot; ${D.artist.availability}</p>
+          </div>
+
+          <div class="space-y-3">
+            <!-- Email Row -->
+            <div class="p-4 rounded-xl bg-[#e3d3be] border border-[#221411]/10 flex items-center justify-between gap-3">
+              <div class="min-w-0">
+                <span class="text-[10px] uppercase tracking-widest text-[#a84a28] font-semibold block">Email</span>
+                <span class="text-sm font-medium text-[#221411] truncate block">${D.artist.email}</span>
+              </div>
+              <button type="button" onclick="copyContact('${D.artist.email}', this)" class="shrink-0 px-3.5 py-1.5 rounded-lg bg-[#59231a] text-[#f8f4ec] text-[11px] uppercase tracking-wider font-semibold hover:bg-[#a84a28] transition cursor-pointer">
+                Copy
+              </button>
+            </div>
+
+            <!-- Phone Row -->
+            <div class="p-4 rounded-xl bg-[#e3d3be] border border-[#221411]/10 flex items-center justify-between gap-3">
+              <div>
+                <span class="text-[10px] uppercase tracking-widest text-[#a84a28] font-semibold block">Phone / WhatsApp</span>
+                <span class="text-sm font-medium text-[#221411] block">${D.artist.phone}</span>
+              </div>
+              <button type="button" onclick="copyContact('${D.artist.phone}', this)" class="shrink-0 px-3.5 py-1.5 rounded-lg bg-[#59231a] text-[#f8f4ec] text-[11px] uppercase tracking-wider font-semibold hover:bg-[#a84a28] transition cursor-pointer">
+                Copy
+              </button>
+            </div>
+          </div>
+
+          <div class="pt-1 flex flex-col sm:flex-row gap-2.5">
+            <a href="https://mail.google.com/mail/?view=cm&to=${encodeURIComponent(D.artist.email)}&su=${encodeURIComponent('Compositing Portfolio Inquiry')}" target="_blank" rel="noopener"
+               class="flex-1 text-center px-4 py-2.5 rounded-xl bg-[#221411] text-[#f8f4ec] text-xs uppercase tracking-widest font-semibold hover:bg-[#59231a] transition">
+              Compose in Gmail
+            </a>
+            <a href="mailto:${D.artist.email}"
+               class="flex-1 text-center px-4 py-2.5 rounded-xl border border-[#221411]/25 text-[#221411] text-xs uppercase tracking-widest font-semibold hover:border-[#59231a] hover:text-[#59231a] transition">
+              Mail App
+            </a>
+          </div>
+        </div>
+      </div>
     `;
+
+    window.openInquireModal = function() {
+      const m = document.getElementById('inquire-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    };
+
+    window.closeInquireModal = function() {
+      const m = document.getElementById('inquire-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    };
+
+    window.copyContact = function(text, btn) {
+      navigator.clipboard.writeText(text).then(() => {
+        const orig = btn.textContent;
+        btn.textContent = 'Copied!';
+        setTimeout(() => { btn.textContent = orig; }, 1600);
+      });
+    };
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeInquireModal();
+    });
 
     // Interactive Wipe Slider
     const box = document.getElementById('master-wipe');
