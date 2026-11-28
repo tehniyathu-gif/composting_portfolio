@@ -100,10 +100,10 @@ window.PORTFOLIO_DATA = {
   ],
 
   profile: {
-    bio: "Emerging Compositor and Node Pipeline Specialist pursuing a B.F.A. in Animation and VFX at JNAFAU, Hyderabad (ranked in the Top 5% of class). Focused on merging disparate live-action plates into unified, photorealistic frames augmented with ComfyUI workflows.",
-    education: "B.F.A. Animation & VFX, JNAFAU (2023 – 2027)",
-    tools: "Foundry Nuke · Mocha Pro · ComfyUI",
-    languages: "English · Hindi",
+    bio: "Emerging Compositor and Node Pipeline Specialist pursuing a Bachelor of Fine Arts in Animation and VFX at JNAFAU (ranked in Top 5% of class). Focused on seamless plate integration: taking disparate live-action plates, backgrounds, and elements and harmonizing them into a single, unified visual frame, augmented with ComfyUI for automated plate synthesis.",
+    education: "B.F.A. in Animation & VFX · Jawaharlal Nehru Architecture and Fine Arts University, Masab Tank, Hyderabad (2023 – 2027) · Top 5% of Class",
+    tools: "Foundry Nuke · Mocha Pro · ComfyUI Workflows (AI)",
+    languages: "English (Professional Working) · Hindi (Professional Working)",
     methodologies: [
       {
         tag: "01 · Optical Matching",
