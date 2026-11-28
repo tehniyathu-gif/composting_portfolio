@@ -6,7 +6,7 @@
 window.PORTFOLIO_DATA = {
   artist: {
     name: "Tehniyath Unnisa Begum",
-    role: "Compositing Artist — ComfyUI Pipeline Specialist",
+    role: "Compositing Pipeline Specialist",
     location: "Hyderabad, Telangana, India",
     availability: "Available for Studio Internships & Compositing Roles",
     email: "tehniyath.u@gmail.com",
