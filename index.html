@@ -1,0 +1,224 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tehniyath Unnisa Begum &middot; Compositing Artist &amp; ComfyUI Pipeline Specialist</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    .f-cormorant { font-family: 'Cormorant Garamond', Georgia, serif; }
+    .f-dm { font-family: 'DM Sans', sans-serif; }
+
+    .wipe-box { position: relative; overflow: hidden; user-select: none; }
+    .wipe-clip {
+      position: absolute; top: 0; left: 0; height: 100%; width: 50%;
+      overflow: hidden; border-right: 2px solid #59231a;
+    }
+    .wipe-knob {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      width: 46px; height: 46px; border-radius: 50%;
+      background: #59231a; color: #f8f4ec; border: 2px solid #ede2d2;
+      box-shadow: 0 8px 24px rgba(34, 20, 17, 0.35);
+      display: flex; align-items: center; justify-content: center;
+      cursor: ew-resize; z-index: 30;
+    }
+  </style>
+</head>
+<body class="bg-[#ede2d2] text-[#221411] antialiased m-0 p-0 f-dm selection:bg-[#59231a] selection:text-[#f8f4ec]">
+
+  <div id="app"></div>
+
+  <!-- Easy-to-edit content file -->
+  <script src="./portfolio-data.js"></script>
+  <script>
+    const D = window.PORTFOLIO_DATA;
+    document.title = `${D.artist.name} · ${D.artist.role}`;
+
+    const showreelHTML = D.showreel.embedUrl
+      ? `<div class="relative w-full aspect-[2.39/1] rounded-2xl overflow-hidden bg-[#221411] border border-[#221411]/20 shadow-2xl">
+           <iframe src="${D.showreel.embedUrl}" class="w-full h-full border-0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+         </div>`
+      : `<div class="relative w-full aspect-[2.39/1] rounded-2xl overflow-hidden bg-[#221411] text-[#f8f4ec] border border-[#221411]/20 shadow-2xl group"
+              style="background: radial-gradient(circle at 60% 35%, #3d1c16 0%, #221411 60%, #160d0b 100%);">
+           <div class="absolute inset-0 bg-gradient-to-t from-[#160d0b]/80 via-transparent to-black/20"></div>
+           <div class="absolute inset-0 flex flex-col items-center justify-center text-center p-8 space-y-5">
+             <div class="w-20 h-20 md:w-24 md:h-24 rounded-full bg-[#59231a] text-[#f8f4ec] flex items-center justify-center shadow-xl group-hover:scale-110 group-hover:bg-[#f8f4ec] group-hover:text-[#221411] transition-all duration-300">
+               <svg class="w-8 h-8 fill-current translate-x-0.5" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+             </div>
+             <div class="space-y-1.5">
+               <span class="text-[10px] uppercase tracking-[0.45em] text-[#e3d3be]/80 block">${D.showreel.eyebrow}</span>
+               <h2 class="text-3xl md:text-6xl font-normal f-cormorant italic text-[#f8f4ec]">${D.showreel.title}</h2>
+               <p class="text-xs md:text-sm text-[#d6c7b4] max-w-lg mx-auto font-normal">${D.showreel.subtitle}</p>
+             </div>
+           </div>
+           <div class="absolute bottom-5 left-7 right-7 flex items-center justify-between text-[11px] uppercase tracking-widest text-[#d6c7b4]/80">
+             <span>${D.showreel.specs}</span>
+             <span class="text-[#e3d3be]">${D.showreel.statusText}</span>
+           </div>
+         </div>`;
+
+    const afterPaneHTML = D.anatomy.afterImage
+      ? `<img src="${D.anatomy.afterImage}" alt="${D.anatomy.afterTitle}" class="w-full h-full object-cover" />
+         <span class="absolute top-4 right-4 px-3 py-1 rounded-xl bg-[#59231a] text-[#f8f4ec] text-[10px] uppercase tracking-[0.25em] font-semibold shadow">${D.anatomy.afterLabel}</span>`
+      : `<div class="space-y-3 max-w-lg">
+           <span class="inline-block px-3.5 py-1 rounded-xl bg-[#59231a] text-[#f8f4ec] text-[10px] uppercase tracking-[0.3em] font-semibold">${D.anatomy.afterLabel}</span>
+           <h4 class="text-3xl md:text-5xl font-normal f-cormorant italic">${D.anatomy.afterTitle}</h4>
+           <p class="text-xs md:text-sm text-[#e3d3be] leading-relaxed">${D.anatomy.afterDescription}</p>
+         </div>`;
+
+    const beforePaneHTML = D.anatomy.beforeImage
+      ? `<img src="${D.anatomy.beforeImage}" alt="${D.anatomy.beforeTitle}" class="w-full h-full object-cover max-w-none" style="width:100vw; max-width:1280px;" />
+         <span class="absolute top-4 left-4 px-3 py-1 rounded-xl bg-[#ede2d2]/90 text-[#a84a28] text-[10px] uppercase tracking-[0.25em] font-semibold shadow">${D.anatomy.beforeLabel}</span>`
+      : `<div class="space-y-3 w-[1000px] max-w-none">
+           <span class="inline-block px-3.5 py-1 rounded-xl bg-[#221411]/10 text-[#a84a28] text-[10px] uppercase tracking-[0.3em] font-semibold">${D.anatomy.beforeLabel}</span>
+           <h4 class="text-3xl md:text-5xl font-normal f-cormorant italic">${D.anatomy.beforeTitle}</h4>
+           <p class="text-xs md:text-sm text-[#5e5045] max-w-md mx-auto leading-relaxed">${D.anatomy.beforeDescription}</p>
+         </div>`;
+
+    const cardBgs = ["#221411", "#2c1410", "#191614"];
+    const projectsHTML = D.projects.map((p, i) => {
+      const num = String(i + 1).padStart(2, "0");
+      const thumb = p.thumbnail
+        ? `<img src="${p.thumbnail}" alt="${p.title}" class="w-full h-full object-cover transition duration-500 group-hover:scale-105" />`
+        : `<div class="w-11 h-11 rounded-full bg-[#59231a] text-[#f8f4ec] flex items-center justify-center shadow-lg group-hover:scale-110 transition mb-2">
+             <svg class="w-4 h-4 fill-current translate-x-0.5" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+           </div>
+           <span class="text-[10px] uppercase tracking-[0.25em] text-[#d6c7b4]/60">${num} &middot; Thumbnail Coming Soon</span>`;
+
+      const wrapperTag = p.videoUrl ? `a href="${p.videoUrl}" target="_blank" rel="noopener"` : `article`;
+      const wrapperEnd = p.videoUrl ? `a` : `article`;
+
+      return `
+        <${wrapperTag} class="block p-5 rounded-2xl bg-[#e3d3be] border border-[#221411]/15 hover:border-[#59231a]/60 transition space-y-4 cursor-pointer group">
+          <div class="aspect-video rounded-xl flex flex-col items-center justify-center relative overflow-hidden p-4 text-center" style="background:${cardBgs[i % 3]}; padding:${p.thumbnail ? '0' : '1rem'};">
+            ${thumb}
+          </div>
+          <div class="space-y-1.5">
+            <span class="text-[10px] uppercase tracking-[0.25em] text-[#a84a28] font-semibold block">${p.category}</span>
+            <h4 class="text-2xl font-semibold f-cormorant italic text-[#221411] group-hover:text-[#59231a] transition">${p.title}</h4>
+            <p class="text-xs text-[#5e5045] leading-relaxed">${p.description}</p>
+          </div>
+        </${wrapperEnd}>
+      `;
+    }).join("");
+
+    const methodsHTML = D.profile.methodologies.map(m => `
+      <div class="p-5 rounded-2xl bg-[#e3d3be] border border-[#221411]/10 space-y-1.5">
+        <span class="text-[10px] uppercase tracking-[0.25em] text-[#a84a28] font-semibold">${m.tag}</span>
+        <h4 class="text-lg font-semibold f-cormorant italic text-[#221411]">${m.title}</h4>
+        <p class="text-[#5e5045] leading-relaxed">${m.text}</p>
+      </div>
+    `).join("");
+
+    const socialsHTML = D.artist.socialLinks.map(s => `
+      <a href="${s.url}" target="_blank" rel="noopener" class="hover:text-[#59231a] transition">${s.label}</a>
+    `).join("");
+
+    document.getElementById("app").innerHTML = `
+      <header class="max-w-7xl mx-auto px-6 md:px-10 pt-10 pb-8 flex flex-wrap items-center justify-between gap-4 border-b border-[#221411]/15">
+        <div>
+          <span class="text-[10px] uppercase tracking-[0.35em] text-[#59231a] font-semibold block mb-1">${D.artist.role}</span>
+          <h1 class="text-3xl md:text-4xl font-semibold f-cormorant italic text-[#221411]">${D.artist.name}</h1>
+        </div>
+        <nav class="flex items-center gap-7 text-xs uppercase tracking-[0.2em] text-[#78685c]">
+          <a href="#showreel" class="text-[#221411] border-b border-[#59231a] pb-1 font-medium">Showreel</a>
+          <a href="#anatomy" class="hover:text-[#221411] transition">Anatomy</a>
+          <a href="#sequences" class="hover:text-[#221411] transition">Projects</a>
+          <a href="#profile" class="hover:text-[#221411] transition">Profile</a>
+          <a href="mailto:${D.artist.email}" class="px-5 py-2.5 rounded-xl bg-[#59231a] text-[#f8f4ec] font-semibold text-[11px] tracking-widest hover:bg-[#a84a28] transition shadow-sm">
+            Inquire
+          </a>
+        </nav>
+      </header>
+
+      <main class="max-w-7xl mx-auto px-6 md:px-10 py-14 space-y-24">
+        <section id="showreel" class="space-y-5">${showreelHTML}</section>
+
+        <section id="anatomy" class="space-y-6">
+          <div class="flex flex-wrap items-end justify-between gap-4 pb-4 border-b border-[#221411]/15">
+            <div>
+              <span class="text-[10px] uppercase tracking-[0.35em] text-[#59231a] font-semibold block mb-1">${D.anatomy.eyebrow}</span>
+              <h3 class="text-3xl md:text-4xl font-semibold f-cormorant italic text-[#221411]">${D.anatomy.heading}</h3>
+            </div>
+            <span class="text-xs uppercase tracking-widest text-[#78685c]">Drag handle to compare raw plate &amp; final comp</span>
+          </div>
+
+          <div id="master-wipe" class="wipe-box w-full aspect-[2.39/1] rounded-2xl border border-[#221411]/20 shadow-xl">
+            <div class="absolute inset-0 flex items-center justify-center ${D.anatomy.afterImage ? 'p-0' : 'p-8'} text-center text-[#f8f4ec]"
+                 style="background: linear-gradient(135deg, #3b1812 0%, #221411 65%, #160d0b 100%);">
+              ${afterPaneHTML}
+            </div>
+            <div id="master-clip" class="wipe-clip flex items-center justify-center ${D.anatomy.beforeImage ? 'p-0' : 'p-8'} text-center bg-[#e3d3be] text-[#221411]">
+              ${beforePaneHTML}
+            </div>
+            <div id="master-knob" class="wipe-knob">
+              <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M8 9l-4 3 4 3V9zm8 0v6l4-3-4-3z"/></svg>
+            </div>
+          </div>
+        </section>
+
+        <section id="sequences" class="space-y-8">
+          <div class="flex items-baseline justify-between pb-4 border-b border-[#221411]/15">
+            <div>
+              <span class="text-[10px] uppercase tracking-[0.35em] text-[#59231a] font-semibold block mb-1">Selected Works</span>
+              <h3 class="text-3xl md:text-4xl font-semibold f-cormorant italic text-[#221411]">Compositing &amp; ComfyUI Projects</h3>
+            </div>
+            <span class="text-xs uppercase tracking-widest text-[#78685c]">${String(D.projects.length).padStart(2, '0')} Sequences</span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">${projectsHTML}</div>
+        </section>
+
+        <section id="profile" class="grid grid-cols-1 lg:grid-cols-12 gap-10 pt-8 border-t border-[#221411]/15">
+          <div class="lg:col-span-5 space-y-4">
+            <span class="text-[10px] uppercase tracking-[0.35em] text-[#59231a] font-semibold block">Artist Profile</span>
+            <h3 class="text-3xl md:text-4xl font-semibold f-cormorant italic text-[#221411]">Craft &amp; Pipeline Philosophy</h3>
+            <p class="text-sm text-[#5e5045] leading-relaxed">${D.profile.bio}</p>
+            <div class="pt-2 space-y-1 text-xs text-[#78685c]">
+              <p><strong class="text-[#221411]">Education:</strong> ${D.profile.education}</p>
+              <p><strong class="text-[#221411]">Primary Tools:</strong> ${D.profile.tools}</p>
+              <p><strong class="text-[#221411]">Languages:</strong> ${D.profile.languages}</p>
+            </div>
+          </div>
+          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5 text-xs">${methodsHTML}</div>
+        </section>
+
+        <footer id="contact" class="pt-10 pb-4 border-t border-[#221411]/15 flex flex-wrap items-center justify-between gap-4 text-xs text-[#78685c]">
+          <div class="space-y-1">
+            <span class="text-xl font-semibold f-cormorant italic text-[#221411] block">${D.artist.name}</span>
+            <span>${D.artist.location} &middot; ${D.artist.availability}</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-6 uppercase tracking-widest text-[11px] font-medium text-[#a84a28]">
+            ${socialsHTML}
+            <a href="mailto:${D.artist.email}" class="hover:text-[#59231a] transition">${D.artist.email}</a>
+            <a href="tel:${D.artist.phone.replace(/[^+\d]/g, '')}" class="hover:text-[#59231a] transition">${D.artist.phone}</a>
+          </div>
+        </footer>
+      </main>
+    `;
+
+    // Interactive Wipe Slider
+    const box = document.getElementById('master-wipe');
+    const clip = document.getElementById('master-clip');
+    const knob = document.getElementById('master-knob');
+    let dragging = false;
+
+    const move = (clientX) => {
+      const rect = box.getBoundingClientRect();
+      let x = Math.max(0, Math.min(clientX - rect.left, rect.width));
+      const pct = (x / rect.width) * 100;
+      clip.style.width = pct + '%';
+      knob.style.left = pct + '%';
+    };
+
+    box.addEventListener('mousedown', (e) => { dragging = true; move(e.clientX); });
+    window.addEventListener('mouseup', () => { dragging = false; });
+    window.addEventListener('mousemove', (e) => { if (dragging) move(e.clientX); });
+    box.addEventListener('touchstart', (e) => { dragging = true; move(e.touches[0].clientX); });
+    window.addEventListener('touchend', () => { dragging = false; });
+    window.addEventListener('touchmove', (e) => { if (dragging) move(e.touches[0].clientX); });
+  </script>
+</body>
+</html>
