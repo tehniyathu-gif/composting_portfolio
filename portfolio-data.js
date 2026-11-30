@@ -1,4 +1,4 @@
-// ============================================================================
+﻿// ============================================================================
 // EDIT THIS FILE TO UPDATE YOUR PORTFOLIO CONTENT MANUALLY
 // Save the file and push to GitHub — your live website updates automatically.
 // ============================================================================
@@ -13,7 +13,7 @@ window.PORTFOLIO_DATA = {
     phone: "+91 94413 61562",
     cvUrl: "Tehniyath_Unnisa_Begum_CV_Compositing.pdf",
     // Optional: add a portrait photo path here when ready, e.g. "assets/images/portrait.jpg"
-    portraitImage: "",
+    portraitImage: "assets/images/portrait.jpg",
     socialLinks: [
       // Add your links when ready, e.g.:
       // { label: "Vimeo", url: "https://vimeo.com/yourname" },
