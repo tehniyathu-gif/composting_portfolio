@@ -6,15 +6,19 @@
 window.PORTFOLIO_DATA = {
   artist: {
     name: "Tehniyath Unnisa Begum",
-    role: "Compositing Pipeline Specialist",
+    role: "Compositing Artist - ComfyUI Pipeline Specialist",
     location: "Hyderabad, Telangana, India",
     availability: "Available for Studio Internships & Compositing Roles",
     email: "tehniyath.u@gmail.com",
     phone: "+91 94413 61562",
+    cvUrl: "Tehniyath_Unnisa_Begum_CV_Compositing.pdf",
+    // Optional: add a portrait photo path here when ready, e.g. "assets/images/portrait.jpg"
+    portraitImage: "",
     socialLinks: [
       // Add your links when ready, e.g.:
       // { label: "Vimeo", url: "https://vimeo.com/yourname" },
       // { label: "LinkedIn", url: "https://linkedin.com/in/yourname" },
+      // { label: "ArtStation", url: "https://artstation.com/yourname" },
       // { label: "IMDb", url: "https://imdb.com/name/yourid" },
     ]
   },
