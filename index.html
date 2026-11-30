@@ -71,7 +71,7 @@
   <section id="view-home" class="page-view active relative min-h-screen w-full overflow-hidden placeholder-dark text-[#f8f4ec]">
     <!-- Subtle right-side portrait box -->
     <div class="absolute inset-0 pointer-events-none">
-      <div id="home-portrait-box" class="hidden md:flex absolute right-12 top-24 bottom-24 w-[38%] rounded-3xl border border-[#f8f4ec]/10 bg-gradient-to-b from-[#3b1812]/35 to-[#160d0b]/70 items-center justify-center text-center p-8 overflow-hidden">
+      <div id="home-portrait-box" class="hidden md:flex absolute right-10 lg:right-14 top-1/2 -translate-y-1/2 w-[34%] max-w-[430px] aspect-[3/4] rounded-3xl border border-[#f8f4ec]/10 bg-gradient-to-b from-[#3b1812]/35 to-[#160d0b]/70 items-center justify-center text-center p-8 overflow-hidden shadow-2xl">
         <div class="space-y-2 opacity-60">
           <span class="text-[10px] uppercase tracking-[0.35em] text-[#e3d3be] block">Background Portrait</span>
           <p class="text-xs text-[#d6c7b4]">Add your monochrome / warm-toned side-profile portrait in portfolio-data.js</p>
@@ -357,7 +357,8 @@
         }
         if (d.artist.portraitImage) {
           const box = document.getElementById('home-portrait-box');
-          box.innerHTML = '<img src="' + d.artist.portraitImage + '" alt="' + (d.artist.name || 'Portrait') + '" class="w-full h-full object-cover opacity-85" />';
+          box.innerHTML = '<img src="' + d.artist.portraitImage + '" alt="' + (d.artist.name || 'Portrait') + '" class="w-full h-full object-cover object-center opacity-95" />';
+          box.classList.remove('p-8');
           box.classList.remove('p-8');
         }
         if (Array.isArray(d.artist.socialLinks) && d.artist.socialLinks.length > 0) {
