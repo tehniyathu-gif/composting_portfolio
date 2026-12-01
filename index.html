@@ -69,27 +69,31 @@
        PAGE 1: HOME
        ═══════════════════════════════════════════════════════════ -->
   <section id="view-home" class="page-view active relative min-h-screen w-full overflow-hidden placeholder-dark text-[#f8f4ec]">
-    <!-- Subtle right-side portrait box -->
-    <div class="absolute inset-0 pointer-events-none">
-      <div id="home-portrait-box" class="hidden md:flex absolute right-10 lg:right-14 top-1/2 -translate-y-1/2 w-[34%] max-w-[430px] aspect-[3/4] rounded-3xl border border-[#f8f4ec]/10 bg-gradient-to-b from-[#3b1812]/35 to-[#160d0b]/70 items-center justify-center text-center p-8 overflow-hidden shadow-2xl">
+    <!-- Subtle right-side portrait box + email -->
+    <div class="hidden md:flex flex-col items-center gap-3 absolute right-10 lg:right-14 top-1/2 -translate-y-1/2 w-[34%] max-w-[430px] z-20">
+      <div id="home-portrait-box" class="w-full aspect-[3/4] rounded-3xl border border-[#f8f4ec]/10 bg-gradient-to-b from-[#3b1812]/35 to-[#160d0b]/70 flex items-center justify-center text-center p-8 overflow-hidden shadow-2xl">
         <div class="space-y-2 opacity-60">
           <span class="text-[10px] uppercase tracking-[0.35em] text-[#e3d3be] block">Background Portrait</span>
           <p class="text-xs text-[#d6c7b4]">Add your monochrome / warm-toned side-profile portrait in portfolio-data.js</p>
         </div>
       </div>
-      <div class="absolute inset-0 bg-gradient-to-r from-[#160d0b]/90 via-[#221411]/65 to-transparent"></div>
+      <a id="home-email" href="mailto:tehniyath.u@gmail.com" class="text-xs md:text-sm tracking-[0.18em] text-[#e3d3be]/90 hover:text-[#e3a87c] transition underline underline-offset-4 decoration-[#a84a28]/60">
+        tehniyath.u@gmail.com
+      </a>
     </div>
+    <div class="absolute inset-0 pointer-events-none bg-gradient-to-r from-[#160d0b]/90 via-[#221411]/65 to-transparent"></div>
 
     <!-- Centered content container -->
     <div class="relative z-10 max-w-7xl w-full mx-auto px-6 md:px-12 pb-14 md:pb-20 pt-32 md:pt-0 flex flex-col md:flex-row md:items-center justify-between gap-8 min-h-screen">
-      <div class="space-y-5 max-w-3xl">
+      <div class="space-y-5 max-w-2xl">
         <div class="w-24 h-[2px] bg-[#a84a28]"></div>
 
-        <h1 class="text-3xl sm:text-4xl md:text-5xl font-normal f-cormorant italic leading-[1.12]">
+        <h1 class="text-2xl sm:text-3xl md:text-4xl font-normal f-cormorant italic leading-[1.3]">
           Hi,<br/>
-          I’m <span id="hero-name" class="text-[#e3a87c] font-semibold">Tehniyath Unnisa Begum</span>, a<br/>
-          <span id="hero-role" class="text-[#e3a87c] font-semibold">Compositing Artist - ComfyUI Pipeline Specialist</span><br/>
-          <span id="hero-location" class="text-[#e3d3be]/90">from Hyderabad, Telangana, India...</span>
+          I am <span id="hero-name" class="text-[#e3a87c] font-semibold">Tehniyath Unnisa Begum</span>,
+          <span class="block h-4"></span>
+          a <span id="hero-role" class="text-[#e3a87c] font-semibold">Compositing Artist - ComfyUI Pipeline Specialist</span><br/>
+          <span id="hero-location" class="text-[#e3d3be]/90">Hyderabad, Telangana, India.</span>
         </h1>
 
         <div class="flex flex-wrap items-center gap-6 pt-2">
@@ -123,37 +127,6 @@
         </div>
       </div>
 
-      <!-- Interactive Before / After Wipe Breakdown -->
-      <div class="space-y-6">
-        <div class="flex flex-wrap items-end justify-between gap-4 pb-4 border-b border-[#221411]/15">
-          <div>
-            <span class="text-[10px] uppercase tracking-[0.35em] text-[#59231a] font-semibold block mb-1">Interactive Breakdown</span>
-            <h3 class="text-3xl font-semibold f-cormorant italic">Raw Plate &rarr; Final Composite</h3>
-          </div>
-          <span class="text-xs uppercase tracking-widest text-[#78685c]">Drag handle to compare</span>
-        </div>
-
-        <div id="master-wipe" class="wipe-box w-full aspect-[2.39/1] rounded-2xl border border-[#221411]/20 shadow-xl">
-          <div id="wipe-after-layer" class="absolute inset-0 flex items-center justify-center p-8 text-center text-[#f8f4ec] placeholder-dark">
-            <div class="space-y-2 max-w-lg">
-              <span class="inline-block px-3 py-1 rounded-xl bg-[#59231a] text-[#f8f4ec] text-[10px] uppercase tracking-[0.3em] font-semibold">Completed Composite</span>
-              <h4 class="text-3xl md:text-4xl f-cormorant italic">Unified Lens &amp; Light Integration</h4>
-              <p class="text-xs text-[#e3d3be]">Balanced black/white levels, optical light wrap, matched film grain &amp; ComfyUI seam harmonization.</p>
-            </div>
-          </div>
-          <div id="master-clip" class="wipe-clip flex items-center justify-center p-8 text-center bg-[#e3d3be] text-[#221411]">
-            <div class="space-y-2 w-[900px] max-w-none">
-              <span class="inline-block px-3 py-1 rounded-xl bg-[#221411]/10 text-[#a84a28] text-[10px] uppercase tracking-[0.3em] font-semibold">Raw Camera Plate</span>
-              <h4 class="text-3xl md:text-4xl f-cormorant italic">Original Source Footage</h4>
-              <p class="text-xs text-[#5e5045] max-w-md mx-auto">Unprocessed plate elements prior to matte extraction, planar tracking, and atmospheric blending.</p>
-            </div>
-          </div>
-          <div id="master-knob" class="wipe-knob">
-            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M8 9l-4 3 4 3V9zm8 0v6l4-3-4-3z"/></svg>
-          </div>
-        </div>
-      </div>
-
       <!-- Selected Works (7 Compositing Sequences) -->
       <div class="space-y-8">
         <div class="flex items-baseline justify-between pb-4 border-b border-[#221411]/15">
@@ -175,17 +148,14 @@
   <section id="view-me" class="page-view">
     <!-- Section 1: 2-Column Personal Info & Pipeline Focus -->
     <div class="relative pt-32 pb-20 bg-[#e3d3be]/60 border-b border-[#221411]/15">
-      <div class="max-w-6xl mx-auto px-6 md:px-10 grid grid-cols-1 md:grid-cols-2 gap-14">
+      <div class="max-w-6xl mx-auto px-6 md:px-10 grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-24 lg:gap-32">
         <!-- Left Column: Personal Information -->
         <div class="space-y-5">
           <h1 class="text-4xl md:text-5xl font-semibold f-cormorant italic text-[#221411]">Personal Information</h1>
-          <p class="text-sm text-[#5e5045] leading-relaxed">
-            Emerging Compositor and Node Pipeline Specialist pursuing a Bachelor of Fine Arts in Animation and VFX at JNAFAU, Hyderabad (consistently ranked in the Top 5% of class).
+          <p class="text-base md:text-lg text-[#5e5045] leading-relaxed">
+            B.F.A. Animation &amp; VFX student at JNAFAU, Hyderabad (Top 5%). Focused on seamless plate integration, optical matching, and node-based compositing.
           </p>
-          <p class="text-sm text-[#5e5045] leading-relaxed">
-            Focused on seamless plate integration — taking disparate live-action plates, backgrounds, and elements and harmonizing color temperature, grain response, optical depth cues, and edge light wrap so multi-source footage reads as captured through a single lens.
-          </p>
-          <div class="pt-2 space-y-1.5 text-xs text-[#78685c]">
+          <div class="pt-2 space-y-2 text-sm md:text-base text-[#78685c]">
             <p><strong class="text-[#221411]">Software:</strong> <span id="me-tools">Foundry Nuke &middot; Mocha Pro &middot; ComfyUI Workflows (AI)</span></p>
             <p><strong class="text-[#221411]">Languages:</strong> <span id="me-languages">English (Professional Working) &middot; Hindi (Professional Working)</span></p>
           </div>
@@ -194,9 +164,9 @@
         <!-- Right Column: Pipeline & Focus + CV Download -->
         <div class="space-y-5">
           <h2 class="text-4xl md:text-5xl font-semibold f-cormorant italic uppercase tracking-wide text-[#221411]">Pipeline &amp; Focus</h2>
-          <p id="me-role-quote" class="text-lg f-cormorant italic text-[#a84a28] font-semibold">“Compositing Artist - ComfyUI Pipeline Specialist”.</p>
-          <p class="text-sm text-[#5e5045] leading-relaxed">
-            B.F.A. in Animation &amp; VFX at Jawaharlal Nehru Architecture and Fine Arts University, Masab Tank, Hyderabad (2023 – 2027). Combining core Nuke and Mocha Pro compositing craft — dual-plate optical matching, fine-hair spline extraction, light wrap, and film grain profiling — with node-based ComfyUI latent synthesis for clean plates and seam harmonization.
+          <p id="me-role-quote" class="text-xl md:text-2xl f-cormorant italic text-[#a84a28] font-semibold">“Compositing Artist - ComfyUI Pipeline Specialist”.</p>
+          <p class="text-base md:text-lg text-[#5e5045] leading-relaxed">
+            Merging Nuke and Mocha Pro plate craft — matte extraction, light wrap, and grain matching — with ComfyUI latent workflows.
           </p>
           <div class="pt-2">
             <a id="cv-download-link" href="Tehniyath_Unnisa_Begum_CV_Compositing.pdf" target="_blank" rel="noopener" class="inline-block px-7 py-3 rounded-full bg-[#59231a] text-[#f8f4ec] text-xs uppercase tracking-widest font-semibold hover:bg-[#a84a28] transition shadow cursor-pointer no-underline">
@@ -208,7 +178,7 @@
     </div>
 
     <!-- Section 2: Identity, Links & Get in Touch -->
-    <div class="max-w-6xl mx-auto px-6 md:px-10 py-20 grid grid-cols-1 md:grid-cols-2 gap-14 items-start">
+    <div class="max-w-6xl mx-auto px-6 md:px-10 py-20 grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-24 lg:gap-32 items-start">
       <!-- Left Column: Name + Links -->
       <div class="space-y-6">
         <h2 id="me-name" class="text-2xl font-semibold tracking-widest uppercase text-[#221411]">Tehniyath Unnisa Begum</h2>
@@ -226,12 +196,7 @@
               tehniyath.u@gmail.com
             </button>
           </div>
-          <div>
-            <button type="button" onclick="openInquireModal()" id="me-phone-btn" class="text-base text-[#221411] hover:text-[#59231a] transition cursor-pointer">
-              +91 94413 61562
-            </button>
-          </div>
-          <p id="me-location" class="text-xs text-[#78685c]">Hyderabad, Telangana, India</p>
+          <p id="me-location" class="text-sm text-[#78685c]">Hyderabad, Telangana, India</p>
         </div>
         <div class="w-48 border-b-2 border-dotted border-[#221411]/30 pt-2"></div>
       </div>
@@ -257,13 +222,6 @@
             <span id="modal-email" class="text-sm font-medium text-[#221411] truncate block">tehniyath.u@gmail.com</span>
           </div>
           <button type="button" id="modal-copy-email" onclick="copyContact(window.PORTFOLIO_DATA?.artist?.email || 'tehniyath.u@gmail.com', this)" class="shrink-0 px-3.5 py-1.5 rounded-lg bg-[#59231a] text-[#f8f4ec] text-[11px] uppercase tracking-wider font-semibold hover:bg-[#a84a28] transition cursor-pointer">Copy</button>
-        </div>
-        <div class="p-4 rounded-xl bg-[#e3d3be] border border-[#221411]/10 flex items-center justify-between gap-3">
-          <div>
-            <span class="text-[10px] uppercase tracking-widest text-[#a84a28] font-semibold block">Phone / WhatsApp</span>
-            <span id="modal-phone" class="text-sm font-medium text-[#221411] block">+91 94413 61562</span>
-          </div>
-          <button type="button" id="modal-copy-phone" onclick="copyContact(window.PORTFOLIO_DATA?.artist?.phone || '+91 94413 61562', this)" class="shrink-0 px-3.5 py-1.5 rounded-lg bg-[#59231a] text-[#f8f4ec] text-[11px] uppercase tracking-wider font-semibold hover:bg-[#a84a28] transition cursor-pointer">Copy</button>
         </div>
       </div>
       <div class="pt-1 flex gap-2.5">
@@ -339,18 +297,16 @@
           document.getElementById('me-role-quote').textContent = '“' + d.artist.role + '”.';
         }
         if (d.artist.location) {
-          document.getElementById('hero-location').textContent = 'from ' + d.artist.location + '...';
+          document.getElementById('hero-location').textContent = d.artist.location + '.';
           document.getElementById('me-location').textContent = d.artist.location;
           document.getElementById('modal-location').textContent = d.artist.location;
         }
         if (d.artist.email) {
+          const homeEmail = document.getElementById('home-email');
+          if (homeEmail) { homeEmail.textContent = d.artist.email; homeEmail.href = 'mailto:' + d.artist.email; }
           document.getElementById('me-email-btn').textContent = d.artist.email;
           document.getElementById('modal-email').textContent = d.artist.email;
           document.getElementById('modal-gmail-link').href = 'https://mail.google.com/mail/?view=cm&to=' + encodeURIComponent(d.artist.email) + '&su=Compositing%20Portfolio%20Inquiry';
-        }
-        if (d.artist.phone) {
-          document.getElementById('me-phone-btn').textContent = d.artist.phone;
-          document.getElementById('modal-phone').textContent = d.artist.phone;
         }
         if (d.artist.cvUrl) {
           document.getElementById('cv-download-link').href = d.artist.cvUrl;
@@ -381,19 +337,6 @@
         }
       }
 
-      if (d.anatomy) {
-        if (d.anatomy.afterImage) {
-          const afterEl = document.getElementById('wipe-after-layer');
-          afterEl.innerHTML = '<img src="' + d.anatomy.afterImage + '" alt="Completed Composite" class="w-full h-full object-cover" />';
-          afterEl.classList.remove('p-8');
-        }
-        if (d.anatomy.beforeImage) {
-          const clipEl = document.getElementById('master-clip');
-          clipEl.innerHTML = '<img src="' + d.anatomy.beforeImage + '" alt="Raw Camera Plate" class="w-full h-full object-cover object-left" />';
-          clipEl.classList.remove('p-8');
-        }
-      }
-
       if (Array.isArray(d.projects)) {
         const countEl = document.getElementById('works-count');
         countEl.textContent = String(d.projects.length).padStart(2, '0') + ' Sequences';
@@ -406,7 +349,7 @@
             : '<span class="text-[10px] uppercase tracking-widest text-[#d6c7b4]/60">' + num + ' &middot; Soon</span>';
           const inner = ''
             + '<div class="aspect-video rounded-xl overflow-hidden ' + bgClass + ' flex items-center justify-center">' + mediaHtml + '</div>'
-            + '<span class="text-[10px] uppercase tracking-widest text-[#a84a28] font-semibold block">' + p.category + '</span>'
+            + '<span class="text-[10px] uppercase tracking-widest text-[#a84a28] font-semibold block">' + (p.category || p.tools || '') + '</span>'
             + '<h4 class="text-xl f-cormorant italic font-semibold">' + p.title + '</h4>';
           if (p.videoUrl) {
             return '<a href="' + p.videoUrl + '" target="_blank" rel="noopener" class="block p-5 rounded-2xl bg-[#e3d3be] border border-[#221411]/15 space-y-3 hover:border-[#59231a]/50 transition">' + inner + '</a>';
@@ -420,25 +363,6 @@
         if (d.profile.languages) document.getElementById('me-languages').textContent = d.profile.languages;
       }
     })();
-
-    // Interactive Wipe Slider
-    const box = document.getElementById('master-wipe');
-    const clip = document.getElementById('master-clip');
-    const knob = document.getElementById('master-knob');
-    let dragging = false;
-    const move = (clientX) => {
-      const rect = box.getBoundingClientRect();
-      const x = Math.max(0, Math.min(clientX - rect.left, rect.width));
-      const pct = (x / rect.width) * 100;
-      clip.style.width = pct + '%';
-      knob.style.left = pct + '%';
-    };
-    box.addEventListener('mousedown', (e) => { dragging = true; move(e.clientX); });
-    window.addEventListener('mouseup', () => { dragging = false; });
-    window.addEventListener('mousemove', (e) => { if (dragging) move(e.clientX); });
-    box.addEventListener('touchstart', (e) => { dragging = true; move(e.touches[0].clientX); });
-    window.addEventListener('touchend', () => { dragging = false; });
-    window.addEventListener('touchmove', (e) => { if (dragging) move(e.touches[0].clientX); });
   </script>
 </body>
 </html>

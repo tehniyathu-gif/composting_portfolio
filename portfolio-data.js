@@ -10,7 +10,6 @@ window.PORTFOLIO_DATA = {
     location: "Hyderabad, Telangana, India",
     availability: "Available for Studio Internships & Compositing Roles",
     email: "tehniyath.u@gmail.com",
-    phone: "+91 94413 61562",
     cvUrl: "Tehniyath_Unnisa_Begum_CV_Compositing.pdf",
     // Optional: add a portrait photo path here when ready, e.g. "assets/images/portrait.jpg"
     portraitImage: "assets/images/portrait.jpg",
